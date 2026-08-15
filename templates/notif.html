@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Get Meds - Notifications{% endblock %}
+
+{% block content %}
+<div class="header" style="margin-bottom: 10px;">
+    <a class="back-btn" href="{{ url_for('main') }}">←</a>
+    <h2 style="font-size: 1.2rem;">GET <span style="color: #446e44;">MEDS</span></h2>
+    <div></div> <!-- spacer -->
+</div>
+
+<div class="card" style="background: white; min-height: 400px; padding: 15px;">
+    {% for msg in messages %}
+    <div class="notif-card" data-id="{{ msg.id }}">
+        <div class="notif-header">
+            <span>⊕</span> {{ msg.title }}
+        </div>
+        <p style="font-size: 0.8rem; color: #888; margin: 5px 0;">{{ msg.body }}</p>
+        <div class="notif-actions">
+            <form action="{{ url_for('delete_notification', notif_id=msg.id) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-delete">Delete</button>
+            </form>
+            <a class="btn btn-visit" href="{{ msg.link or '#' }}">Visit</a>
+        </div>
+    </div>
+    {% else %}
+    <p style="text-align:center; color:#888;">No notifications yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

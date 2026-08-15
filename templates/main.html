@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Get Meds{% endblock %}
+
+{% block content %}
+<div class="header">
+    <a class="icon-btn" href="{{ url_for('signin') }}">👤</a>
+    <h2 style="font-size: 1.2rem;">GET <span style="color: #446e44;">MEDS</span></h2>
+    <a class="icon-btn" href="{{ url_for('notifications') }}">🔔</a>
+</div>
+
+<div class="search-container">
+    <input type="text" id="search-input" class="search-bar" placeholder="Search medicines...">
+    <span style="position: absolute; right: 15px; top: 10px;">🔍</span>
+</div>
+
+<div id="search-results" class="tile-grid"></div>
+
+<form id="upload-section" class="card" action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+    <button type="button" class="btn btn-upload" id="upload-trigger">UPLOAD 📤</button>
+    <input type="file" id="file-input" name="prescription" accept="image/jpeg" style="display: none;">
+
+    <div id="preview-container">
+        <img id="preview-img" src="" alt="preview">
+        <button type="submit" class="btn btn-submit">SUBMIT</button>
+    </div>
+</form>
+{% endblock %}

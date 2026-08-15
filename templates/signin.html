@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Get Meds - Sign In{% endblock %}
+
+{% block content %}
+<a class="back-btn" href="{{ url_for('main') }}">←</a>
+
+<div class="card">
+    <form action="{{ url_for('signin') }}" method="POST">
+        <div class="input-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="Value">
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Value">
+        </div>
+        <button type="submit" class="btn btn-dark">Sign In</button>
+    </form>
+    <p style="text-align: center; margin-top: 15px; font-size: 0.8rem;">
+        <a href="#" style="color: #666;">Forgot password?</a>
+    </p>
+</div>
+{% endblock %}

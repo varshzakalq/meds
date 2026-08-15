@@ -1,0 +1,220 @@
+:root {
+    --primary-gradient: linear-gradient(180deg, #00FFC2 0%, #B2FFB2 100%);
+    --bg-light: #F4FFF8;
+    --dark-text: #2D3436;
+    --accent-green: #4ADE80;
+    --error-red: #FF5252;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--bg-light);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Mobile Wrapper / Container */
+.app-container {
+    width: 100%;
+    max-width: 450px; /* Limits width on desktop */
+    height: 100%;
+    background: var(--primary-gradient);
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    overflow-y: auto;
+}
+
+/* Each page is now its own screen, so it's shown directly (no JS toggling needed) */
+.screen {
+    display: flex;
+    width: 100%;
+    min-height: 100%;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #1A535C;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+}
+.logo-text span { color: #446e44; }
+
+/* Header UI */
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 10px 0;
+}
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+/* Form / Cards */
+.card {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    padding: 25px;
+    width: 90%;
+    box-shadow: var(--card-shadow);
+}
+
+.input-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+label { display: block; margin-bottom: 5px; color: #555; font-size: 0.9rem; }
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+}
+.btn-dark { background: #333; color: white; }
+.btn-upload { background: var(--accent-green); color: #1A535C; font-size: 1.1rem; }
+.btn-submit { background: #2D3436; color: white; margin-top: 10px; }
+.btn-delete { background: var(--error-red); color: white; width: auto; padding: 5px 15px; }
+.btn-visit { background: var(--accent-green); color: white; width: auto; padding: 5px 15px; }
+
+/* Search Bar */
+.search-container {
+    position: relative;
+    width: 90%;
+    margin-bottom: 30px;
+}
+.search-bar {
+    width: 100%;
+    padding: 12px 40px 12px 15px;
+    border-radius: 25px;
+    border: none;
+    box-shadow: var(--card-shadow);
+}
+
+/* Search Results Tiles */
+.tile-grid {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tile {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #eee;
+}
+.tile-name {
+    font-size: 1rem;
+    color: var(--dark-text);
+    margin-bottom: 4px;
+}
+.tile-desc {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 8px;
+}
+.tile-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+.tile-price {
+    font-weight: bold;
+    color: var(--accent-green);
+}
+.tile-store {
+    color: #666;
+}
+
+/* Upload Preview Area */
+#upload-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+#preview-container {
+    display: none;
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+}
+#preview-img {
+    max-width: 100%;
+    border-radius: 10px;
+    border: 3px solid white;
+}
+
+/* Notifications / Messages */
+.notif-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+    border: 1px solid #eee;
+}
+.notif-header { display: flex; align-items: center; gap: 10px; color: var(--accent-green); font-weight: bold; }
+.notif-actions { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+
+.back-btn {
+    align-self: flex-start;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+    margin-bottom: 20px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Desktop Adjustments */
+@media (min-width: 768px) {
+    .app-container {
+        height: 90vh;
+        margin-top: 5vh;
+        border-radius: 30px;
+    }
+}
