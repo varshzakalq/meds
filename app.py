@@ -1,19 +1,22 @@
 from flask import Flask, render_template, request, redirect, url_for, jsonify
 from models import db, Medicine, Notification
 import os
+import json
+import google.generativeai as genai
 
 app = Flask(__name__)
-# Flask-SQLAlchemy resolves relative sqlite paths against app.instance_path
-# automatically (creating the instance/ folder if needed) -- so just give
-# it the filename, not "instance/getmeds.db".
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///getmeds.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+# --- CONFIGURE GEMINI API ---
+# Make sure to set your API key in your environment variables, or paste it here
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY"))
+model = genai.GenerativeModel('gemini-1.5-flash')
+
 db.init_app(app)
 with app.app_context():
-    db.create_all()  # creates the medicines + notifications tables if they don't exist yet
-    # Real medicine data comes from your CSV -> run: python load_csv.py data/medicines.csv
-    if Notification.query.first() is None:  # seed one demo row so /notifications isn't empty
+    db.create_all()
+    if Notification.query.first() is None:
         db.session.add(Notification(title="Meds Available", body="visit the store", link="#"))
         db.session.commit()
 
@@ -58,9 +61,51 @@ def delete_notification(notif_id):
 
 @app.route("/search")
 def search():
-    q = request.args.get("q", "")
-    results = Medicine.search(q, limit=5)
-    return jsonify(results)
+    q = request.args.get("q", "").strip()
+    
+    if not q:
+        return jsonify([])
+
+    try:
+        # Step 1: Get broad candidates from your DB using the method you already wrote!
+        # We increase the limit to 20 to give Gemini more options to choose from.
+        db_candidates = Medicine.search(q, limit=20)
+        
+        if not db_candidates:
+            return jsonify([])
+
+        # Step 2: Ask Gemini to filter/rank them based on user intent
+        prompt = f"""
+        A user is searching for medicines on a pharmacy app. Their search query is: "{q}"
+        
+        Here is a JSON list of candidate medicines pulled from the database:
+        {json.dumps(db_candidates)}
+        
+        Based on the user's query, return ONLY the medicines from the list that are highly relevant. 
+        Consider typos, generic vs brand names, and symptoms.
+        Return the result strictly as a JSON array of objects, keeping the exact same keys.
+        Do not include any markdown formatting or backticks.
+        """
+        
+        # Step 3: Get Gemini's response
+        response = model.generate_content(prompt)
+        ai_text = response.text.strip()
+        
+        # Clean up the response just in case Gemini adds markdown backticks
+        if ai_text.startswith("```json"):
+            ai_text = ai_text[7:-3].strip()
+        elif ai_text.startswith("```"):
+            ai_text = ai_text[3:-3].strip()
+            
+        # Parse the JSON back into a Python object
+        results = json.loads(ai_text)
+        
+        return jsonify(results)
+
+    except Exception as e:
+        print(f"Search API Error: {e}")
+        # Fallback: If Gemini API fails or throws an error, just return the DB search results
+        return jsonify(db_candidates)
 
 
 @app.route("/upload", methods=["POST"])
