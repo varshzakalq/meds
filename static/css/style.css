@@ -53,8 +53,16 @@ body {
     font-size: 3rem;
     font-weight: bold;
     color: #1A535C;
+    margin-left: ;
     text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
     letter-spacing: 2px;
+}
+.logo-img {
+    width: 120px;   /* smaller number = smaller logo */
+    height: 120px;  /* keep width and height equal for a square logo */
+    align-self: center;
+    object-fit: contain;  /* scales your actual image to fit without stretching/cropping */
+    border-radius: 20px;  /* rounds the corners; set to 0 for sharp corners, or 50% for a circle */
 }
 .logo-text span { color: #446e44; }
 
