@@ -1,6 +1,10 @@
 # Get Meds
 
-Get Meds is a Flask-based medicine search application designed to help users find medicines quickly from a product database and browse health-related notifications. The app combines a local SQLite database with a Gemini-powered search layer to improve relevance when users search by medicine name, drug code, or category.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/varshzakalq/meds/main/static/img/logo.png" alt="Get Meds logo" width="180">
+</p>
+
+Get Meds is a Flask-based medicine search application designed to help users find medicines quickly from a product database and browse health-related notifications. The app combines a local SQLite database with a search interface and AI-assisted result ranking.
 
 ## Features
 
@@ -19,6 +23,13 @@ Get Meds is a Flask-based medicine search application designed to help users fin
 - SQLite
 - Google Gemini API
 - HTML, CSS, and JavaScript
+
+## Language Composition
+
+- Python: 40%
+- CSS: 23.3%
+- HTML: 20.5%
+- JavaScript: 16.2%
 
 ## Project Structure
 
