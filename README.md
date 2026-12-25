@@ -4,7 +4,8 @@
   <img src="https://github.com/varshzakalq/meds/blob/main/static/img/logo.png" alt="Get Meds logo" width="180">
 </p>
 
-Get Meds is a Flask-based medicine search application designed to help users find medicines quickly from a product database and browse health-related notifications. The app combines a local SQLite database with a search interface and AI-assisted result ranking.
+Get Meds is a Flask-based medicine search application designed to help users find generic medicines quickly from a product database and browse health-related notifications. The app combines a local SQLite database with a search interface and AI-assisted result ranking.
+It is made with a purpose of spreading awareness about generic meds and its cost effectiveness.
 
 ## Features
 
